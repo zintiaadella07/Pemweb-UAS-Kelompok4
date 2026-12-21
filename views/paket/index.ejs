@@ -47,9 +47,8 @@
             <td>
               <a href="/paket/edit/<%= p.id %>">Edit</a>
 
-              <form action="/paket/hapus/<%= p.id %>" method="POST" style="display:inline"
-                    onsubmit="return confirm('Yakin ingin menghapus paket ini?')">
-                <button type="submit">Hapus</button>
+              <form action="/paket/hapus/<%= p.id %>" method="POST" style="display:inline">
+                <button type="button" data-action="hapus">Hapus</button>
               </form>
             </td>
           </tr>
@@ -58,5 +57,3 @@
     </table>
   <% } %>
 </main>
-
-<%- include('../partials/footer') %>
