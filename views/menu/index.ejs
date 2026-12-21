@@ -1,31 +1,18 @@
-
 <%- include('../partials/header') %>
 <%- include('../partials/navbar') %>
 
 <main class="container">
   <h1>Daftar Menu</h1>
 
-  <% if (pesan) { %>
-    <p><%= pesan %></p>
-  <% } %>
+  <div id="flash-data" data-pesan="<%= pesan || '' %>" hidden></div>
 
-  <form action="/menu" method="GET">
-    <input
-      type="text"
-      name="q"
-      placeholder="Cari nama menu"
-      value="<%= filter.q %>"
-    >
+  <form id="form-filter" action="/menu" method="GET">
+    <input type="text" id="cari-menu" name="q" placeholder="Cari nama menu" value="<%= filter.q %>">
 
-    <select name="kategori">
+    <select id="filter-kategori" name="kategori">
       <option value="">Semua Kategori</option>
       <% kategoriList.forEach(function (kategori) { %>
-        <option
-          value="<%= kategori %>"
-          <%= filter.kategori === kategori ? 'selected' : '' %>
-        >
-          <%= kategori %>
-        </option>
+        <option value="<%= kategori %>" <%= filter.kategori === kategori ? 'selected' : '' %>><%= kategori %></option>
       <% }) %>
     </select>
 
@@ -33,67 +20,59 @@
     <a href="/menu">Reset</a>
   </form>
 
-  <p>
-    <a href="/menu/tambah">+ Tambah Menu Baru</a>
-  </p>
+  <p><a href="/menu/tambah">+ Tambah Menu Baru</a></p>
 
   <% if (menus.length === 0) { %>
     <p>Belum ada menu. Klik Tambah Menu Baru untuk menambahkan menu.</p>
   <% } else { %>
+    <p id="jumlah-tampil"></p>
     <table>
       <thead>
         <tr>
-          <th>No</th>
-          <th>Gambar</th>
-          <th>Nama Menu</th>
-          <th>Kategori</th>
-          <th>Harga</th>
-          <th>Stok</th>
-          <th>Deskripsi</th>
-          <th>Aksi</th>
+          <th>No</th><th>Gambar</th><th>Nama Menu</th><th>Kategori</th>
+          <th>Harga</th><th>Stok</th><th>Deskripsi</th><th>Aksi</th>
         </tr>
       </thead>
 
-      <tbody>
+      <tbody id="tbody-menu">
         <% menus.forEach(function (m, i) { %>
-          <tr>
-            <td><%= i + 1 %></td>
-
+          <tr
+            data-nama="<%= m.nama_menu %>"
+            data-kategori="<%= m.kategori %>"
+            data-harga="<%= m.harga %>"
+            data-stok="<%= m.stok %>"
+            data-deskripsi="<%= m.deskripsi || '' %>"
+            data-gambar="<%= m.gambar ? '/uploads/menu/' + m.gambar : '' %>"
+          >
+            <td class="col-no"><%= i + 1 %></td>
             <td>
               <% if (m.gambar) { %>
-                <img
-                src="/uploads/menu/<%= m.gambar %>"
-                width="80"
-                alt="Gambar menu"
-                >
-                <% } else { %>
-                  -
-                  <% } %>
-                </td>
-
+                <img src="/uploads/menu/<%= m.gambar %>" width="80" alt="Gambar menu">
+                <button type="button" data-action="pratinjau">Pratinjau</button>
+              <% } else { %>
+                -
+              <% } %>
+            </td>
             <td><%= m.nama_menu %></td>
             <td><%= m.kategori %></td>
             <td><%= rupiah(m.harga) %></td>
             <td><%= m.stok %></td>
             <td><%= m.deskripsi || '-' %></td>
-
             <td>
+              <button type="button" data-action="detail">Detail</button>
               <a href="/menu/edit/<%= m.id %>">Edit</a>
-
-              <form
-                action="/menu/hapus/<%= m.id %>"
-                method="POST"
-                style="display:inline"
-                onsubmit="return confirm('Yakin ingin menghapus menu ini?')"
-              >
-                <button type="submit">Hapus</button>
+              <form action="/menu/hapus/<%= m.id %>" method="POST" style="display:inline">
+                <button type="button" data-action="hapus">Hapus</button>
               </form>
             </td>
           </tr>
         <% }) %>
       </tbody>
     </table>
+    <p id="baris-kosong" class="hidden">Menu tidak ditemukan.</p>
   <% } %>
 </main>
 
+<%- include('../partials/ui-modal') %>
+<script src="/js/modul-menu.js"></script>
 <%- include('../partials/footer') %>
