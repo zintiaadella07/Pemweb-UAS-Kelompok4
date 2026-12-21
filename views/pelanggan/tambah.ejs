@@ -1,4 +1,3 @@
-
 <%- include('../partials/header') %>
 <%- include('../partials/navbar') %>
 
@@ -20,7 +19,13 @@
       </div>
     <% } %>
 
-    <form action="/pelanggan/tambah" method="POST" class="data-form">
+    <form
+      id="form-pelanggan"
+      action="/pelanggan/tambah"
+      method="POST"
+      class="data-form"
+      novalidate
+    >
 
       <div class="form-group">
         <label for="nama">Nama Pelanggan</label>
@@ -31,8 +36,10 @@
           value="<%= data.nama || '' %>"
           placeholder="Masukkan nama pelanggan"
           maxlength="100"
+          data-label="Nama pelanggan"
           required
         >
+        <span class="error-msg"></span>
       </div>
 
       <div class="form-group">
@@ -44,12 +51,15 @@
           value="<%= data.no_hp || '' %>"
           placeholder="Contoh: 081234567890"
           maxlength="20"
+          inputmode="tel"
+          data-label="Nomor HP"
           required
         >
+        <span class="error-msg"></span>
       </div>
 
       <div class="form-group">
-        <label for="email">Email</label>
+        <label for="email">Email (opsional)</label>
         <input
           type="email"
           id="email"
@@ -58,16 +68,29 @@
           placeholder="Contoh: nama@email.com"
           maxlength="100"
         >
+        <span class="error-msg"></span>
       </div>
 
       <div class="form-group">
-        <label for="alamat">Alamat</label>
+        <label for="alamat">Alamat (opsional)</label>
+        <span class="hint" id="hitung-alamat">0/500</span>
         <textarea
           id="alamat"
           name="alamat"
           rows="4"
           placeholder="Masukkan alamat lengkap"
         ><%= data.alamat || '' %></textarea>
+        <span class="error-msg"></span>
+      </div>
+
+      <div class="form-group">
+        <strong>Pratinjau kartu pelanggan</strong>
+        <dl class="detail-list" id="preview-pelanggan">
+          <dt>Nama</dt><dd id="pv-nama">-</dd>
+          <dt>Nomor HP</dt><dd id="pv-hp">-</dd>
+          <dt>Email</dt><dd id="pv-email">-</dd>
+          <dt>Alamat</dt><dd id="pv-alamat">-</dd>
+        </dl>
       </div>
 
       <div class="form-actions">
@@ -80,5 +103,8 @@
     </form>
   </div>
 </main>
+
+<%- include('../partials/ui-modal') %>
+<script src="/js/modul-pelanggan.js" defer></script>
 
 <%- include('../partials/footer') %>
